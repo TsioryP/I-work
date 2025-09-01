@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Université ISFPS et Monde Professionnel{% endblock %}
+
+{% block body %}
+<style>
+    .connection-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .connection-wrapper h1 { text-align: center; color:rgb(224, 230, 236); }
+    .connection-wrapper p { text-align: justify; margin-bottom: 1em; }
+    .connection-wrapper ul { list-style-type: disc; margin-left: 2em; }
+    .connection-wrapper li { margin-bottom: 0.5em; }
+    .navigation-buttons { text-align: center; margin-top: 2em; }
+    .navigation-buttons a { 
+        display: inline-block; 
+        margin: 0.5em; 
+        padding: 0.75em 1.5em; 
+        text-decoration: none; 
+        color: #fff; 
+        background-color: #3498db; 
+        border-radius: 5px; 
+        font-weight: bold; 
+        transition: background-color 0.3s ease; 
+    }
+    .navigation-buttons a:hover { background-color: #2980b9; }
+</style>
+<body background="{{ asset('w13.jpg') }}" style="background-size: cover; background-attachment: fixed;">
+<div class="connection-wrapper text-white">
+    <h1>Bienvenue sur la plateforme de mise en relation entre l'Université ISFPS et le Monde Professionnel</h1>
+
+    <p class="text-white">
+        Cette plateforme vise à renforcer les liens entre l'université ISFPS et les entreprises, en facilitant les échanges, les partenariats, et les opportunités professionnelles pour les étudiants et les diplômés.
+    </p>
+
+    <h2 class="text-white">Ce que vous pouvez faire ici :</h2>
+    <ul>
+        <li>Découvrir les offres de stage et d'emploi proposées par nos partenaires professionnels.</li>
+        <li>Explorer les projets collaboratifs entre l'université et les entreprises.</li>
+        <li>Participer à des événements et des ateliers organisés pour favoriser les échanges.</li>
+    </ul>
+
+    <p>
+        Ensemble, construisons un avenir prometteur pour nos étudiants et renforçons les collaborations entre l'université et le monde professionnel.
+    </p>
+
+    <div class="navigation-buttons">
+        <a href="/stages">Voir les offres de stage</a>
+        <a href="/emplois">Voir les offres d'emploi</a>
+        <a href="/evenements">Participer aux événements</a>
+        <a href="/contact">Nous contacter</a>
+    </div>
+</div>
+</body>
+{% endblock %}

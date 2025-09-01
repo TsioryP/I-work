@@ -1,3 +1,14 @@
 body {
-    background-color: skyblue;
+    background: url('{{('/public/w13.png') }}');
+}
+
+.img{
+    position: absolute;
+    z-index: -1;
+    margin-right: -14%;
+    bottom: 0;
+    right: 0;
+    top: 52%;
+    position: fixed;
+    
 }

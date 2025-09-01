@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription Entreprise{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4">Inscription d'une entreprise</h1>
+
+    {{ form_start(form) }}
+        <div class="mb-3">
+            {{ form_widget(form, {'attr': {'class': 'form-control'}}) }}
+        <button type="submit" class="btn btn-primary">S'inscrire</button>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

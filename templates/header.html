@@ -1,0 +1,141 @@
+<header>
+    <div class="header-container">
+        <img src="{{ asset('img.png') }}" alt="Image description" style="width: 10%; height: auto;">
+        <div class="search-bar">
+            <input type="text" placeholder="Rechercher..." class="search-input">
+            <button type="submit" class="search-button">🔍</button>
+        </div>
+
+        <style>
+            .search-bar {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .search-input {
+                padding: 8px;
+                font-size: 14px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+            }
+
+            .search-button {
+                padding: 8px 12px;
+                font-size: 14px;
+                background-color: #00bcd4;
+                color: #fff;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+            .search-button:hover {
+                background-color: #0097a7;
+            }
+        </style>
+        <nav>
+            <div class="dropdown">
+        <button class="dropdown-button">Menu</button>
+        <ul class="dropdown-content">
+            <li><a href="/login">Se connecter</a></li>
+            <li><a href="/register">S'inscrir</a></li>
+            
+            <li><a href="/offer">Voir les offres</a></li>
+        </ul>
+    </div>
+    {% if app.user %}
+        <div class="mb-3">
+            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Logout</a>
+        </div>
+    {% endif %}
+            <div class="dropdown">
+        <button class="dropdown-button">Inscription</button>
+        <ul class="dropdown-content">
+            <li><a href="/login"></a></li>
+            <li><a href="/student/register">S'inscrir en tant qu'etudiant</a></li>
+            <li><a href="/company/register">S'inscrir en tant qu'entreprise</a></li>
+            <li><a href="/offer">Voir les offres</a></li>
+        </ul>
+    </div>
+        </nav>
+    </div>
+    
+
+    <style>
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-button {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .dropdown-button:hover {
+            background-color: #444;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #333;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown-content li {
+            list-style: none;
+        }
+
+        .dropdown-content li a {
+            color: #fff;
+            padding: 10px 15px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content li a:hover {
+            background-color: #444;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+</header>
+
+<style>
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background-color: #333;
+        color: #fff;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-links li a {
+        text-decoration: none;
+        color: #fff;
+        transition: color 0.3s;
+    }
+
+    .nav-links li a:hover {
+        color: #00bcd4;
+    }
+</style>
