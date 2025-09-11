@@ -1,34 +1,171 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
+{% block stylesheets %}
+    <style>
+        
+        .login-card {
+            background: rgba(30, 41, 59, 0.85);
+            border-radius: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 2.5rem;
+        }
+        .login-card input {
+            background: rgba(255,255,255,0.08);
+            border: none;
+            border-radius: 1rem;
+            color: #fff;
+        }
+        .login-card input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #818cf8;
+        }
+        .login-card label {
+            color: #c7d2fe;
+        }
+        .login-card .btn {
+            background: linear-gradient(90deg, #6366f1 0%, #a78bfa 100%);
+            color: #fff;
+            border-radius: 1rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(99,102,241,0.15);
+        }
+        .login-card .btn:disabled {
+            opacity: 0.7;
+        }
+        .login-card .link {
+            color: #a78bfa;
+            text-decoration: underline;
+        }
+        .login-card .link:hover {
+            color: #fff;
+        }
+        .login-card .icon-bg {
+            background: linear-gradient(135deg, #818cf8 0%, #f472b6 100%);
+            border-radius: 50%;
+            width: 3.5rem;
+            height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem auto;
+            box-shadow: 0 2px 8px rgba(99,102,241,0.15);
+        }
+        .login-card .message {
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .message-success {
+            background: rgba(34,197,94,0.15);
+            color: #bbf7d0;
+        }
+        .message-error {
+            background: rgba(239,68,68,0.15);
+            color: #fecaca;
+        }
+    </style>
+{% endblock %}
 
 {% block body %}
-<form method="post">
-    {% if error %}
-        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-    {% endif %}
+<body class="min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-md">
+        <div class="login-card relative">
+            <div class="icon-bg">
+                <i class="fas fa-lock text-white text-2xl"></i>
+            </div>
+            <h1 class="text-center text-2xl font-bold text-white mb-2">Connexion</h1>
+            <p class="text-center text-white/70 mb-6">Accédez à votre espace personnel</p>
 
-    {% if app.user %}
-        <div class="mb-3">
-            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Logout</a>
+            {% if app.user %}
+                <div class="message message-success">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Connecté en tant que {{ app.user.userIdentifier }}.
+                    <a href="{{ path('app_logout') }}" class="link ml-2">Déconnexion</a>
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="message message-error">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    {{ error.messageKey|trans(error.messageData, 'security') }}
+                </div>
+            {% endif %}
+
+            <form method="post" class="space-y-5">
+                <div>
+                    <label for="inputUsername" class="block mb-1 font-medium">
+                        <i class="fas fa-user mr-2"></i>Nom d'utilisateur
+                    </label>
+                    <input type="text"
+                           value="{{ last_username }}"
+                           name="username"
+                           id="inputUsername"
+                           class="w-full px-4 py-3"
+                           autocomplete="username"
+                           required
+                           autofocus
+                           placeholder="Votre nom d'utilisateur">
+                </div>
+                <div>
+                    <label for="inputPassword" class="block mb-1 font-medium">
+                        <i class="fas fa-lock mr-2"></i>Mot de passe
+                    </label>
+                    <div class="relative">
+                        <input type="password"
+                               name="password"
+                               id="inputPassword"
+                               class="w-full px-4 py-3 pr-10"
+                               autocomplete="current-password"
+                               required
+                               placeholder="Votre mot de passe">
+                        <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70">
+                            <i id="passwordToggle" class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" name="_remember_me" class="h-4 w-4 mr-2">
+                        <span class="text-sm text-white/80">Se souvenir de moi</span>
+                    </label>
+                    <a href="#" class="link text-sm">Mot de passe oublié ?</a>
+                </div>
+                <button type="submit" class="btn w-full py-3 mt-2">
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Connexion
+                </button>
+            </form>
+            <div class="mt-8 text-center">
+                <p class="text-white/70 text-sm">
+                    Pas encore de compte ?
+                    <a href="#" class="link font-medium">Créer un compte</a>
+                </p>
+            </div>
         </div>
-    {% endif %}
-
-    <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-    <label for="inputUsername">Username</label>
-    <input type="text" value="{{ last_username }}" name="username" id="inputUsername" class="form-control" autocomplete="username" required autofocus>
-    <label for="inputPassword">Password</label>
-    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required>
-    <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
-
-    <div class="checkbox mb-3">
-        <label>
-            <input type="checkbox" name="_remember_me"> Remember me
-        </label>
     </div>
-
-    <button class="btn btn-lg btn-primary" type="submit">
-        Sign in
-    </button>
-</form>
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('inputPassword');
+            const toggleIcon = document.getElementById('passwordToggle');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const form = e.target;
+            const button = form.querySelector('button[type="submit"]');
+            form.classList.add('loading');
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Connexion...';
+            button.disabled = true;
+        });
+    </script>
+</body>
 {% endblock %}

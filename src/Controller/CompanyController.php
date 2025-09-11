@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Company;
 use App\Entity\User;
 use App\Form\CompanyType;
+use App\Repository\CompanyRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -48,6 +49,16 @@ class CompanyController extends AbstractController
 
         return $this->render('company/index.html.twig', [
             'form' => $form->createView(),
+        ]);
+    }
+    //liste des entreprises
+     #[Route('/company/list', name: 'list_companies')]
+    public function index(CompanyRepository $companyRepository): Response
+    {
+        $companies = $companyRepository->findAll();
+
+        return $this->render('company/list.html.twig', [
+            'companies' => $companies,
         ]);
     }
 }

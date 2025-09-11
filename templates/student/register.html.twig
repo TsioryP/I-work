@@ -1,88 +1,356 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Inscription étudiant{% endblock %}
 
 {% block body %}
- <style>
-        .photo-preview {
-            transition: all 0.3s ease;
-        }
-        .upload-area {
-            border: 2px dashed #cbd5e1;
-            transition: all 0.3s ease;
-        }
-        .upload-area:hover {
-            border-color: #3b82f6;
-            background-color: #f8fafc;
-        }
-        .upload-area.dragover {
-            border-color: #3b82f6;
-            background-color: #eff6ff;
-        }
-    </style>
-<div class="container mt-5 d-flex justify-content-center">
-    <div class="card shadow" style="max-width: 500px; width: 100%;">
-        <div class="card-header bg-primary text-white text-center">
-            <h3 class="mb-0">Fiche d'inscription étudiant</h3>
-        </div>
-            <div class="card-body">
-            {{ form_start(form) }}
-            
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    .gradient-bg {
+        min-height: 100vh;
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .form-shadow {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    
+    .input-focus:focus {
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+        border-color: #6366f1 !important;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+    }
+    
+    .photo-preview {
+        transition: all 0.3s ease;
+    }
+    
+    .upload-area {
+        border: 2px dashed #cbd5e1;
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        padding: 2rem;
+        text-align: center;
+        background: #f8fafc;
+    }
+    
+    .upload-area:hover {
+        border-color: #6366f1;
+        background-color: #f1f5f9;
+    }
+    
+    .upload-area.dragover {
+        border-color: #6366f1;
+        background-color: #eff6ff;
+    }
+    
+    .form-control, .form-select {
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+        font-size: 14px;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        transform: translateY(-2px);
+    }
+    
+    .form-label {
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+    
+    .section-header {
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        border: none;
+        padding: 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        transform: translateY(0);
+    }
+    
+    .btn-success:hover {
+        background: linear-gradient(135deg, #5856eb 0%, #7c3aed 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+    }
+    
+    .card {
+        border: none;
+        border-radius: 16px;
+        overflow: hidden;
+    }
+    
+    .preview-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+    
+    #preview {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 4px solid #fff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+</style>
 
-                {{ form_row(form.image) }}
-
-                <img id="preview" src="#" 
-                     alt="Aperçu" 
-                     class="img-thumbnail mt-3 rounded-circle" 
-                     style="display:none; max-width:150px;">
+<div class="gradient-bg py-5">
+    <div class="container">
+        <!-- En-tête -->
+        <div class="text-center mb-5">
+            <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle mb-3" 
+                 style="width: 64px; height: 64px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);">
+                <svg width="32" height="32" fill="#6366f1" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                </svg>
             </div>
-             <div class="mb-3">
-                    {{ form_row(form.username) }}
-                </div>
-                <div class="mb-3">
-                    {{ form_row(form.name) }}
-                </div>
-                <div class="mb-3">
-                    {{ form_row(form.firstName) }}
-                </div>
-                <div class="mb-3">
-                    {{ form_row(form.email) }}
-                </div>
-               
-                <div class="mb-3">
-                    {{ form_row(form.contact) }}
-                </div>
-                <div class="mb-3">
-                    {{ form_row(form.address) }}
-                </div>
-                    <div class="mb-3">
-                        {{ form_row(form.mention) }}
-                    </div>
-                <div class="mb-3">
-                    {{ form_row(form.level) }}
-                </div> 
-                    <div class="mb-3">
-                        {{ form_row(form.gender) }}
-                    </div>
-                 <div class="mb-3">
-                    {{ form_row(form.skills) }}
-                </div>
-                 <div class="mb-3">
-                    {{ form_row(form.experience) }}
-                </div>
-                <div class="mb-3">
-                    {{ form_row(form.password) }}
-                </div>
-                <div class="mb-3">
-                    {{ form_row(form.confirm_password) }}
-                </div>
-                {# Ajoutez d'autres champs ici selon votre formulaire #}
-                <div class="d-grid">
-                    <button type="submit" class="btn btn-success">S'inscrire</button>
-                </div>
+            <h1 class="display-5 fw-bold text-white mb-2">Inscription Étudiant</h1>
+            <p class="text-white-50">Rejoignez notre communauté étudiante</p>
+        </div>
 
-            {{ form_end(form) }}
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+                <div class="card form-shadow">
+                    <div class="card-body p-5">
+                        {{ form_start(form) }}
+                        
+                        <!-- Photo de profil -->
+                        <div class="section-header">
+                            <h4 class="fw-semibold text-dark mb-3 d-flex align-items-center">
+                                <svg width="20" height="20" fill="#6366f1" viewBox="0 0 24 24" class="me-2">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                Photo de profil
+                            </h4>
+                            
+                            <div class="upload-area mb-3">
+                                {{ form_widget(form.image, {'attr': {'class': 'form-control', 'accept': 'image/*'}}) }}
+                                <div class="mt-2 text-muted">
+                                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" class="mb-2">
+                                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                                    </svg>
+                                    <p class="mb-0">Cliquez pour sélectionner une photo</p>
+                                    <small>JPG, PNG ou GIF (max. 5MB)</small>
+                                </div>
+                            </div>
+                            
+                            <div class="preview-container">
+                                <img id="preview" src="#" alt="Aperçu" class="rounded-circle" style="display:none;">
+                            </div>
+                        </div>
+
+                        <!-- Informations personnelles -->
+                        <div class="section-header">
+                            <h4 class="fw-semibold text-dark mb-3 d-flex align-items-center">
+                                <svg width="20" height="20" fill="#6366f1" viewBox="0 0 24 24" class="me-2">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                </svg>
+                                Informations personnelles
+                            </h4>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.username, {'attr': {'class': 'form-control input-focus'}}) }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.gender, {'attr': {'class': 'form-select input-focus'}}) }}
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.name, {'attr': {'class': 'form-control input-focus'}}) }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.firstName, {'attr': {'class': 'form-control input-focus'}}) }}
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.email, {'attr': {'class': 'form-control input-focus'}}) }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.contact, {'attr': {'class': 'form-control input-focus'}}) }}
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                {{ form_row(form.address, {'attr': {'class': 'form-control input-focus'}}) }}
+                            </div>
+                        </div>
+
+                        <!-- Informations académiques -->
+                        <div class="section-header">
+                            <h4 class="fw-semibold text-dark mb-3 d-flex align-items-center">
+                                <svg width="20" height="20" fill="#6366f1" viewBox="0 0 24 24" class="me-2">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                                Informations académiques
+                            </h4>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.mention, {'attr': {'class': 'form-select input-focus'}}) }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.level, {'attr': {'class': 'form-select input-focus'}}) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Compétences et expérience -->
+                        <div class="section-header">
+                            <h4 class="fw-semibold text-dark mb-3 d-flex align-items-center">
+                                <svg width="20" height="20" fill="#6366f1" viewBox="0 0 24 24" class="me-2">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                Compétences et expérience
+                            </h4>
+                            
+                            <div class="mb-3">
+                                {{ form_row(form.skills, {'attr': {'class': 'form-control input-focus', 'rows': '4'}}) }}
+                            </div>
+                            
+                            <div class="mb-3">
+                                {{ form_row(form.experience, {'attr': {'class': 'form-control input-focus', 'rows': '4'}}) }}
+                            </div>
+                        </div>
+
+                        <!-- Sécurité -->
+                        <div class="section-header">
+                            <h4 class="fw-semibold text-dark mb-3 d-flex align-items-center">
+                                <svg width="20" height="20" fill="#6366f1" viewBox="0 0 24 24" class="me-2">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                                Sécurité
+                            </h4>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.password, {'attr': {'class': 'form-control input-focus'}}) }}
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    {{ form_row(form.confirm_password, {'attr': {'class': 'form-control input-focus'}}) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bouton de soumission -->
+                        <div class="d-grid pt-3">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" class="me-2">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Finaliser l'inscription
+                            </button>
+                        </div>
+
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
+
+<script>
+    // Prévisualisation de l'image
+    document.addEventListener('DOMContentLoaded', function() {
+        const imageInput = document.querySelector('input[type="file"]');
+        const preview = document.getElementById('preview');
+        
+        if (imageInput) {
+            imageInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                        preview.classList.add('photo-preview');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+        
+        // Animation des champs au focus
+        const inputs = document.querySelectorAll('.input-focus');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.closest('.mb-3').style.transform = 'scale(1.02)';
+                this.closest('.mb-3').style.transition = 'all 0.3s ease';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.closest('.mb-3').style.transform = 'scale(1)';
+            });
+        });
+        
+        // Drag & drop pour l'upload d'image
+        const uploadArea = document.querySelector('.upload-area');
+        if (uploadArea && imageInput) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                uploadArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight(e) {
+                uploadArea.classList.add('dragover');
+            }
+            
+            function unhighlight(e) {
+                uploadArea.classList.remove('dragover');
+            }
+            
+            uploadArea.addEventListener('drop', handleDrop, false);
+            
+            function handleDrop(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length > 0) {
+                    imageInput.files = files;
+                    const event = new Event('change', { bubbles: true });
+                    imageInput.dispatchEvent(event);
+                }
+            }
+        }
+    });
+</script>
 {% endblock %}

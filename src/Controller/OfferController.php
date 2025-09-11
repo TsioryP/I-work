@@ -49,7 +49,7 @@ final class OfferController extends AbstractController
             'offer' => $offer,
         ]);
     }
-
+    //MODIFICATION
     #[Route('/{id}/edit', name: 'app_offer_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Offer $offer, EntityManagerInterface $entityManager): Response
     {

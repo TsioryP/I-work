@@ -1,17 +1,339 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}New Offer{% endblock %}
+{% block title %}Nouvelle Offre{% endblock %}
 
 {% block body %}
-    <div class="container mt-5">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h1 class="mb-0">Create New Offer</h1>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    .gradient-bg {
+      
+        min-height: 100vh;
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .form-shadow {
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+    
+    .btn-modern {
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .btn-modern:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        text-decoration: none;
+    }
+    
+    .btn-primary-modern {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        color: white;
+    }
+    
+    .btn-primary-modern:hover {
+        background: linear-gradient(135deg, #5856eb 0%, #7c3aed 100%);
+        color: white;
+    }
+    
+    .btn-secondary-modern {
+        background: #6b7280;
+        color: white;
+    }
+    
+    .btn-secondary-modern:hover {
+        background: #4b5563;
+        color: white;
+    }
+    
+    .form-control-modern {
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+        background: #f9fafb;
+    }
+    
+    .form-control-modern:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        background: white;
+    }
+    
+    .form-label-modern {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .form-group-modern {
+        margin-bottom: 1.5rem;
+    }
+    
+    .card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+    
+    .progress-steps {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+    }
+    
+    .step {
+        display: flex;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+    
+    .step.active {
+        color: white;
+    }
+    
+    .step-number {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 8px;
+        font-weight: 600;
+    }
+    
+    .step.active .step-number {
+        background: white;
+        color: #6366f1;
+    }
+    
+    .step-connector {
+        width: 40px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.2);
+        margin: 0 1rem;
+    }
+    
+    .form-section {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid #e2e8f0;
+    }
+    
+    .section-title {
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+</style>
+<body>
+<div class="gradient-bg py-5">
+    <div class="container">
+        <!-- En-tête -->
+        <div class="text-center mb-5">
+            <div class="d-inline-flex align-items-center justify-content-center bg-white rounded-circle mb-3" 
+                 style="width: 64px; height: 64px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);">
+                
             </div>
-            <div class="card-body">
-                {{ include('offer/_form.html.twig') }}
-                <a href="{{ path('app_offer_index') }}" class="btn btn-secondary mt-3">Back to list</a>
+            <h1 class="display-5 fw-bold text-white mb-2">Créer une Nouvelle Offre</h1>
+            <p class="text-white-50">Publiez votre opportunité d'emploi ou de stage</p>
+        </div>
+
+        <!-- Étapes de progression -->
+        <div class="progress-steps">
+            <div class="step active">
+                <div class="step-number">1</div>
+                <span>Informations</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <span>Validation</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <span>Publication</span>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-6">
+                <!-- Carte principale du formulaire -->
+                <div class="card form-shadow">
+                    <div class="card-body p-5">
+                        <!-- Instructions -->
+                        <div class="text-center mb-4 p-4" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 12px;">
+                            <svg width="48" height="48" fill="#0ea5e9" viewBox="0 0 24 24" class="mb-3">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                      d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <h5 class="fw-semibold text-dark mb-2">Créez votre offre</h5>
+                            <p class="text-muted mb-0 small">Remplissez les informations ci-dessous pour publier votre offre d'emploi ou de stage.</p>
+                        </div>
+
+                        <!-- Formulaire -->
+                        <div class="form-container">
+                            {{ include('offer/_form.html.twig') }}
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-flex justify-content-between align-items-center pt-4 mt-4" style="border-top: 1px solid #e5e7eb;">
+                            <a href="{{ path('app_offer_index') }}" class="btn-modern btn-secondary-modern">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                                </svg>
+                                Retour à la liste
+                            </a>
+                            
+                            <div class="text-muted small">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" class="me-1">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                          d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                                Vos données sont sécurisées
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conseils -->
+                <div class="mt-4 p-4" style="background: rgba(255, 255, 255, 0.1); border-radius: 16px; backdrop-filter: blur(10px);">
+                    <h6 class="text-white fw-semibold mb-3 d-flex align-items-center">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" class="me-2">
+                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                        Conseils pour une offre attractive
+                    </h6>
+                    <ul class="text-white-50 small mb-0 ps-4">
+                        <li class="mb-1">Soyez précis dans la description des profils recherchés</li>
+                        <li class="mb-1">Indiquez clairement la mention ou spécialisation requise</li>
+                        <li class="mb-1">Définissez une date de validité réaliste</li>
+                        <li>Vérifiez vos informations avant de publier</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Amélioration des champs de formulaire
+        const formControls = document.querySelectorAll('.form-control');
+        formControls.forEach(control => {
+            control.classList.add('form-control-modern');
+            
+            // Animation focus
+            control.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            control.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Amélioration des labels
+        const labels = document.querySelectorAll('label');
+        labels.forEach(label => {
+            label.classList.add('form-label-modern');
+        });
+
+        // Groupement des champs de formulaire
+        const formGroups = document.querySelectorAll('.mb-3');
+        formGroups.forEach(group => {
+            group.classList.add('form-group-modern');
+        });
+
+        // Animation d'apparition du formulaire
+        const formContainer = document.querySelector('.form-container');
+        if (formContainer) {
+            formContainer.style.opacity = '0';
+            formContainer.style.transform = 'translateY(20px)';
+            formContainer.style.transition = 'all 0.6s ease';
+            
+            setTimeout(() => {
+                formContainer.style.opacity = '1';
+                formContainer.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        // Animation des boutons
+        const buttons = document.querySelectorAll('.btn-modern, .btn');
+        buttons.forEach(button => {
+            if (!button.classList.contains('btn-modern')) {
+                button.classList.add('btn-modern', 'btn-primary-modern');
+                button.classList.remove('btn-primary');
+            }
+            
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px) scale(1.02)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Validation en temps réel
+        const form = document.querySelector('form');
+        if (form) {
+            const inputs = form.querySelectorAll('input, select, textarea');
+            
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.value.trim() !== '') {
+                        this.style.borderColor = '#10b981';
+                        this.style.background = '#f0fdf4';
+                    } else {
+                        this.style.borderColor = '#d1d5db';
+                        this.style.background = '#f9fafb';
+                    }
+                });
+            });
+        }
+
+        // Animation des étapes
+        const steps = document.querySelectorAll('.step');
+        steps.forEach((step, index) => {
+            step.style.opacity = '0';
+            step.style.transform = 'translateY(-10px)';
+            step.style.transition = `all 0.4s ease ${index * 0.1}s`;
+            
+            setTimeout(() => {
+                step.style.opacity = '1';
+                step.style.transform = 'translateY(0)';
+            }, 200 + (index * 100));
+        });
+    });
+</script>
+</body>
 {% endblock %}
